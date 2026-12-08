@@ -1287,6 +1287,7 @@
           </div>
         </section>
         <section
+          id="experiencias"
           class="section soft canva-section"
           aria-labelledby="gallery-title"
         >
@@ -1298,12 +1299,6 @@
                 Um espaço para conhecer de perto o universo Maker! Explore as nossas experiências criativas. Cada atividade é uma oportunidade de investigar, experimentar e transformar ideias em descobertas.
               </p>
             </div>
-            <div
-              id="gallery-tabs"
-              class="gallery-tabs canva-tabs"
-              role="tablist"
-              aria-label="Filtrar experiências"
-            ></div>
             <div
               id="gallery-grid"
               class="gallery-grid"
@@ -1328,10 +1323,6 @@
                 <p>
                   Quer saber mais sobre as experiências da Makers Robótica?
                   Escolha um canal para entrar em contato.
-                </p>
-                <p class="contact-note">
-                  Os links de WhatsApp e Instagram precisam ser configurados
-                  antes da publicação.
                 </p>
                 <div id="contact-notice" class="notice" role="status"></div>
               </div>
@@ -1617,79 +1608,6 @@
           </div>
         </section>
       </div>
-      <div id="experiencias" class="page">
-        <section class="page-hero canva-section">
-          <div class="container split">
-            <div>
-              <span class="eyebrow canva-tag">Experiências Makers</span>
-              <h1>Ideias que ganham vida.</h1>
-              <p class="lead">
-                Em cada experiência, as crianças investigam, experimentam e
-                compartilham o que criaram. Conheça algumas possibilidades do
-                nosso universo Maker.
-              </p>
-            </div>
-            <div class="visual-tile yellow">
-              <img
-                id="experiences-hero-image"
-                class="canva-image"
-                src="foguete.png"
-                alt="Foguete colorido criado para representar uma experiência Maker"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
-        <section class="section canva-section">
-          <div class="container">
-            <div class="section-head">
-              <span class="eyebrow canva-tag">Na prática</span>
-              <h2>Explorar é parte da descoberta</h2>
-              <p class="lead">
-                Cada proposta convida a pensar, construir e encontrar novos
-                caminhos, sempre respeitando o ritmo de cada criança.
-              </p>
-            </div>
-            <div class="info-grid">
-              <article class="info-card canva-card">
-                <div class="icon">
-                  <i data-lucide="bot"></i>
-                </div>
-                <h3>Robótica e programação</h3>
-                <p>
-                  Comandos, sequências e mecanismos viram desafios lúdicos para
-                  exercitar a lógica e a criatividade.
-                </p>
-              </article>
-              <article class="info-card canva-card">
-                <div class="icon">
-                  <i data-lucide="blocks"></i>
-                </div>
-                <h3>Construções criativas</h3>
-                <p>
-                  Blocos, estruturas e protótipos ajudam a transformar hipóteses
-                  em projetos que podem ser testados e aprimorados.
-                </p>
-              </article>
-              <article class="info-card canva-card">
-                <div class="icon">
-                  <i data-lucide="lightbulb"></i>
-                </div>
-                <h3>Descobertas STEAM</h3>
-                <p>
-                  Ciência, tecnologia, engenharia, artes e matemática se
-                  encontram em atividades de investigação e criação.
-                </p>
-              </article>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn-primary canva-button" href="#cursos"
-                >Conheça os cursos <i data-lucide="arrow-right"></i
-              ></a>
-            </div>
-          </div>
-        </section>
-      </div>
       <div id="mini-makers" class="page course-detail" data-course="mini"></div>
       <div
         id="young-makers"
@@ -1935,15 +1853,8 @@
           `<section class="course-hero canva-section"><div class="container split"><div><span class="eyebrow canva-tag">Trilha de aprendizagem · ${c.age}</span><h1>${c.name}</h1><p class="lead">${c.summary}</p><div class="btn-row"><a class="btn btn-primary canva-button" href="#contato">Entre em contato <i data-lucide="arrow-right"></i></a><a class="btn btn-light canva-button" href="#cursos">Ver todos os cursos</a></div></div><div class="visual-tile"><img id="${c.id}-hero-image" class="canva-image" src="${c.image}" alt="${c.alt}" loading="lazy"></div></div></section><section class="section canva-section"><div class="container"><div class="section-head"><span class="eyebrow canva-tag">A experiência</span><h2>Aprender, experimentar e criar</h2><p class="lead">${c.proposal}</p></div><div class="detail-grid"><article class="info-card canva-card"><h3>Objetivos</h3><ul>${list(c.objectives)}</ul></article><article class="info-card canva-card"><h3>Conteúdos explorados</h3><ul>${list(c.contents)}</ul></article><article class="info-card canva-card"><h3>Habilidades desenvolvidas</h3><ul>${list(c.skills)}</ul></article><article class="info-card canva-card"><h3>Exemplos de experiências</h3><ul>${list(c.examples)}</ul></article></div></div></section><section class="section soft canva-section"><div class="container"><div class="course-cta canva-panel"><div><span class="eyebrow canva-tag">Vamos criar juntos?</span><h2>Saiba mais sobre ${c.name}.</h2></div><a class="btn btn-primary canva-button" href="#contato">Ir para contato <i data-lucide="arrow-right"></i></a></div></div></section>`;
       });
       const categories = ["Todas", ...gallery.map((g) => g.category)];
-      const tabs = document.getElementById("gallery-tabs"),
-        grid = document.getElementById("gallery-grid");
+      const grid = document.getElementById("gallery-grid");
       function renderGallery(active = "Todas") {
-        tabs.innerHTML = categories
-          .map(
-            (category, i) =>
-              `<button type="button" class="canva-button" role="tab" aria-selected="${category === active}" tabindex="${category === active ? 0 : -1}" data-category="${category}">${category}</button>`,
-          )
-          .join("");
         grid.innerHTML = gallery
           .filter((g) => active === "Todas" || g.category === active)
           .map(
@@ -1953,21 +1864,6 @@
           .join("");
       }
       renderGallery();
-      tabs.addEventListener("click", (e) => {
-        const tab = e.target.closest("button[data-category]");
-        if (tab) renderGallery(tab.dataset.category);
-      });
-      tabs.addEventListener("keydown", (e) => {
-        if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-        e.preventDefault();
-        const selected = tabs.querySelector('[aria-selected="true"]');
-        const index = categories.indexOf(selected.dataset.category);
-        const next =
-          (index + (e.key === "ArrowRight" ? 1 : -1) + categories.length) %
-          categories.length;
-        renderGallery(categories[next]);
-        tabs.querySelectorAll("button")[next].focus();
-      });
       const nav = document.getElementById("main-nav"),
         toggle = document.getElementById("menu-toggle");
       toggle.addEventListener("click", () => {
