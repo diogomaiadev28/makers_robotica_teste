@@ -295,15 +295,6 @@
         align-items: center;
         justify-content: center;
       }
-      .hero-art:before {
-        content: "";
-        position: absolute;
-        width: min(88%, 440px);
-        aspect-ratio: 1;
-        background: #e9f8f6;
-        border-radius: 46% 54% 57% 43%;
-        transform: rotate(-12deg);
-      }
       .hero-art .bolt {
         position: relative;
         z-index: 2;
@@ -441,20 +432,20 @@
         padding: 11px;
       }
       .course-card.mini {
-        --accent: var(--coral);
-        --accent-bg: #fff0eb;
+        --accent: var(--teal);
+        --accent-bg: #e4f7f6;
       }
       .course-card.young {
         --accent: var(--yellow);
         --accent-bg: #fff5db;
       }
       .course-card.coding {
-        --accent: var(--teal);
-        --accent-bg: #e4f7f6;
-      }
-      .course-card.lab {
         --accent: var(--purple);
         --accent-bg: #f0ebfa;
+      }
+      .course-card.lab {
+        --accent: var(--coral);
+        --accent-bg: #fff0eb;
       }
       .split {
         display: grid;
@@ -724,20 +715,20 @@
         --tint: #e8f8f6;
       }
       .course-detail[data-course="mini"] {
-        --accent: var(--coral);
-        --tint: #fff0eb;
+        --accent: var(--teal);
+        --tint: #e8f8f6;
       }
       .course-detail[data-course="young"] {
         --accent: var(--yellow);
         --tint: #fff6e1;
       }
       .course-detail[data-course="coding"] {
-        --accent: var(--teal);
-        --tint: #e8f8f6;
-      }
-      .course-detail[data-course="lab"] {
         --accent: var(--purple);
         --tint: #f1edfa;
+      }
+      .course-detail[data-course="lab"] {
+        --accent: var(--coral);
+        --tint: #fff0eb;
       }
       .course-detail .eyebrow {
         color: var(--accent);
@@ -1156,34 +1147,7 @@
               class="hero-art"
               aria-label="Bolt, o mascote da Makers Robótica"
             >
-              <img
-                id="hero-bolt"
-                class="bolt canva-image"
-                src="boltpulando.png"
-                alt="Bolt, robô sorridente da Makers Robótica, dando boas-vindas"
-                loading="lazy"
-              />
-              <img
-                id="hero-blocks"
-                class="float-icon blocks canva-image"
-                src="blocos.png"
-                alt="Blocos coloridos de construção"
-                loading="lazy"
-              />
-              <img
-                id="hero-bulb"
-                class="float-icon bulb canva-image"
-                src="lampada.png"
-                alt="Lâmpada colorida representando ideias"
-                loading="lazy"
-              />
-              <img
-                id="hero-gear"
-                class="float-icon gear canva-image"
-                src="engrenagem.png"
-                alt="Engrenagem roxa"
-                loading="lazy"
-              />
+              <img class="canva-image" src="makerspicture.png" alt="">
             </div>
           </div>
         </section>
@@ -1214,7 +1178,7 @@
                   <img
                     id="explore-about-image"
                     class="canva-image"
-                    src="boltacenando.png"
+                    src="sobreamakers.png"
                     alt="Bolt, mascote da Makers, acenando"
                     loading="lazy"
                   />
@@ -1235,7 +1199,7 @@
                   <img
                     id="explore-courses-image"
                     class="canva-image"
-                    src="blocos.png"
+                    src="nossoscursos.png"
                     alt="Blocos coloridos de construção"
                     loading="lazy"
                   />
@@ -1256,7 +1220,7 @@
                   <img
                     id="explore-method-image"
                     class="canva-image"
-                    src="engrenagem.png"
+                    src="nossametodologia.png"
                     alt="Engrenagem roxa que representa criação e experimentação"
                     loading="lazy"
                   />
@@ -1277,7 +1241,7 @@
                   <img
                     id="explore-experiences-image"
                     class="canva-image"
-                    src="foguete.png"
+                    src="experienciasmakers.png"
                     alt="Foguete colorido representando projetos criativos"
                     loading="lazy"
                   />
@@ -1360,7 +1324,7 @@
               <img
                 id="about-bolt"
                 class="canva-image"
-                src="boltacenando.png"
+                src="sobreamakers.png"
                 alt="Bolt, mascote da Makers Robótica, acenando"
                 loading="lazy"
               />
@@ -1383,7 +1347,7 @@
               <img
                 id="about-blocks"
                 class="canva-image"
-                src="blocos.png"
+                src="maonamassa.png"
                 alt="Blocos coloridos representando construção e aprendizagem"
                 loading="lazy"
               />
@@ -1475,7 +1439,7 @@
               <img
                 id="method-rocket"
                 class="canva-image"
-                src="foguete.png"
+                src="nossametodologia.png"
                 alt="Foguete colorido representando exploração e descobertas"
                 loading="lazy"
               />
@@ -1595,7 +1559,7 @@
               <img
                 id="courses-bolt"
                 class="canva-image"
-                src="boltmesa.png"
+                src="nossoscursos.png"
                 alt="Bolt, mascote da Makers Robótica, apoiado em uma mesa"
                 loading="lazy"
               />
@@ -1664,6 +1628,10 @@
         gear: "engrenagem.png",
         bulb: "lampada.png",
         bolt: "boltacenando.png",
+        minimakers: "minimakers.png",
+        youngmakers: "youngmakers.png",
+        makerscoding: "makerscoding.png",
+        makerslab: "makerslab.png"
       };
       const courses = [
         {
@@ -1671,7 +1639,7 @@
           name: "Mini Makers",
           age: "2 a 4 anos",
           cls: "mini",
-          image: assets.blocks,
+          image: assets.minimakers,
           alt: "Blocos coloridos de construção",
           summary:
             "Primeiro contato com o universo criativo, explorando a robótica e a arte por meio de experiências lúdicas e sensoriais.",
@@ -1706,7 +1674,7 @@
           name: "Young Makers",
           age: "5 a 7 anos",
           cls: "young",
-          image: assets.rocket,
+          image: assets.youngmakers,
           alt: "Foguete colorido representando criatividade",
           summary:
             "Criatividade, investigação e construção em desafios práticos com mecanismos, estruturas e robótica.",
@@ -1740,7 +1708,7 @@
           name: "Makers Coding",
           age: "8 a 10 anos",
           cls: "coding",
-          image: assets.gear,
+          image: assets.makerscoding,
           alt: "Engrenagem roxa representando mecanismos e programação",
           summary:
             "Pensamento computacional e programação com algoritmos, comandos, robótica e projetos.",
@@ -1774,7 +1742,7 @@
           name: "Makers Lab",
           age: "10 a 12 anos",
           cls: "lab",
-          image: assets.bulb,
+          image: assets.makerslab,
           alt: "Lâmpada colorida representando ideias e investigação",
           summary:
             "Investigação, experimentação e projetos tecnológicos com robótica, programação e engenharia.",
